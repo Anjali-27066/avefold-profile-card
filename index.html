@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Anjali Buchanpally — Developer Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5fc; --surface: #ffffff; --ink: #20213b; --muted: #60647d;
+      --line: #dedff0; --accent: #5141b5; --soft: #efedff; --blue-soft: #e7efff;
+      --hero: linear-gradient(115deg, #fff 12%, #f0edff 65%, #e5efff 100%);
+      --glow: #7562db24; --shadow: 0 18px 48px #3030680d, 0 3px 10px #30306808;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111322; --surface: #1c2035; --ink: #f1f0ff; --muted: #b7bad3;
+      --line: #343952; --accent: #b8aaff; --soft: #30294c; --blue-soft: #253650;
+      --hero: linear-gradient(115deg, #202239 12%, #30264e 65%, #203955 100%);
+      --glow: #7761ed32; --shadow: 0 18px 48px #0003, 0 3px 10px #0002;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      background: radial-gradient(ellipse at 8% 0%, var(--glow), transparent 38%), var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .25s, color .25s;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    svg { display: block; flex-shrink: 0; }
+    .shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #7652d9, #386edb); color: white;
+      box-shadow: 0 5px 14px #554acb35;
+    }
+    .theme-toggle {
+      display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 10px 15px;
+      border: 1px solid var(--line); border-radius: 100px; background: var(--surface);
+      font-size: 13px; font-weight: 600; transition: transform .2s, box-shadow .2s;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .layout { padding: 12px 0 40px; }
+    .panel {
+      border: 1px solid var(--line); border-radius: 26px; background: var(--surface);
+      box-shadow: var(--shadow); transition: background .25s, border-color .25s;
+    }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr);
+      align-items: center; overflow: hidden; position: relative; background: var(--hero);
+      padding: clamp(26px, 5vw, 58px); gap: 20px;
+    }
+    .profile-body { position: relative; z-index: 1; min-width: 0; grid-column: 1; grid-row: 1; }
+    .eyebrow { margin: 0; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { font-size: clamp(34px, 5.4vw, 66px); letter-spacing: -.065em; line-height: 1.04; margin: 12px 0 9px; }
+    .role { margin: 0; color: var(--muted); font-size: clamp(18px, 2.3vw, 25px); font-weight: 500; letter-spacing: -.025em; }
+    .divider { height: 1px; background: var(--line); margin: 25px 0 19px; max-width: 440px; }
+    .small-heading { margin: 0 0 12px; font-size: 14px; font-weight: 700; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .skill, .tag {
+      display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line);
+      padding: 8px 12px; border-radius: 10px; background: var(--soft);
+      color: var(--accent); font-size: 13px; font-weight: 650;
+    }
+    .skill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .skill:nth-child(2) { background: var(--blue-soft); }
+    .art { position: relative; display: grid; place-items: center; min-height: 230px; isolation: isolate; grid-column: 2; grid-row: 1; }
+    .art-pattern { position: absolute; width: 100%; max-width: 330px; height: auto; color: #8275d7; opacity: .65; z-index: -1; }
+    .avatar {
+      display: grid; place-items: center; width: clamp(100px, 13vw, 150px); aspect-ratio: 1;
+      border-radius: 32%; background: linear-gradient(135deg, #8a55e2, #5541b9 50%, #287bd8);
+      color: #fff; font-size: clamp(38px, 5vw, 62px); font-weight: 700; letter-spacing: -.075em;
+      box-shadow: 0 18px 35px #5041bb50, inset 0 1px 1px #ffffff70;
+      transform: rotate(-8deg);
+    }
+    .showcase { margin-top: 32px; padding: clamp(22px, 4vw, 44px); }
+    .section-head { display: grid; justify-items: start; gap: 6px; margin: 0 0 24px; }
+    .section-head h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -.055em; margin: 0; }
+    .section-head p:last-child { max-width: 65ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .project {
+      --card-accent: var(--accent); --card-soft: var(--soft);
+      display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      background: var(--surface); box-shadow: var(--shadow);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .project:nth-child(2) { --card-accent: #326bc3; --card-soft: var(--blue-soft); }
+    [data-theme="dark"] .project:nth-child(2) { --card-accent: #9ec6ff; }
+    .project:hover { transform: translateY(-3px); border-color: var(--card-accent); }
+    .project h3 { margin: 0; min-width: 0; }
+    .project-toggle {
+      width: 100%; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 34px;
+      grid-template-rows: 54px 1fr; align-items: center;
+      gap: 14px; padding: 24px 24px 12px; text-align: left; background: transparent; border: 0;
+    }
+    .project-toggle:focus-visible { outline-offset: -4px; border-radius: 18px; }
+    .project-icon {
+      grid-column: 1 / -1; width: 54px; height: 54px; border-radius: 16px;
+      display: grid; place-items: center; background: var(--card-soft); color: var(--card-accent);
+      border: 1px solid var(--line);
+    }
+    .project-number { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin-bottom: 5px; }
+    .project-title { display: block; font-size: clamp(19px, 2.2vw, 25px); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .chevron {
+      width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 50%; color: var(--muted); transition: transform .25s, background .25s;
+    }
+    .project-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); background: var(--card-soft); color: var(--card-accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 24px 20px; margin: 0; list-style: none; }
+    .tag { padding: 5px 9px; font-size: 12px; border-radius: 8px; background: var(--card-soft); color: var(--card-accent); }
+    .details { min-width: 0; margin: 0 24px; padding: 15px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+    .details p { margin: 0; }
+    .details[hidden] { display: none; }
+    .hint { display: flex; gap: 8px; align-items: center; margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 28px; }
+    @supports (grid-template-rows: subgrid) {
+      .project { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    }
+    @supports not (grid-template-rows: subgrid) {
+      .project h3 { min-height: 164px; }
+      .tags { min-height: 76px; align-content: start; }
+    }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 40px); }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(140px, .45fr); padding: 26px; gap: 12px; }
+      .art { min-height: 160px; }
+      .project-toggle { padding: 18px 18px 12px; }
+      .tags { padding: 4px 18px 18px; }
+      .details { margin: 0 18px; }
+      .projects { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .project { grid-row: auto; display: flex; }
+      .project h3, .tags { min-height: 0; }
+    }
+    @media (max-width: 580px) {
+      .shell { width: calc(100% - 28px); }
+      .topbar { min-height: 68px; }
+      .layout { padding-top: 4px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 22px; border-radius: 22px; }
+      .art { grid-column: 1; grid-row: 1; min-height: 132px; }
+      .profile-body { grid-column: 1; grid-row: 2; }
+      .art-pattern { max-width: 220px; }
+      .avatar { width: 88px; font-size: 36px; }
+      h1 { font-size: clamp(30px, 9vw, 44px); }
+      .divider { margin: 18px 0 14px; }
+      .showcase { margin-top: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .project:hover, .theme-toggle:hover { transform: none; }
+    }
+    @supports (backdrop-filter: blur(12px)) {
+      .theme-toggle { background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(12px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></svg>
+        </span>
+        <span>Developer Profile</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main class="layout">
+      <section class="panel hero" aria-labelledby="profile-name">
+        <div class="art" aria-hidden="true">
+          <svg class="art-pattern" viewBox="0 0 330 230" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="165" cy="115" r="102" stroke-dasharray="3 6"/>
+            <ellipse cx="165" cy="115" rx="151" ry="62" transform="rotate(-28 165 115)"/>
+            <ellipse cx="165" cy="115" rx="151" ry="62" transform="rotate(28 165 115)"/>
+            <circle cx="42" cy="62" r="5" fill="currentColor" stroke="none"/>
+            <circle cx="283" cy="169" r="4" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="avatar">AB</div>
+        </div>
+        <div class="profile-body">
+          <p class="eyebrow">Developer portfolio</p>
+          <h1 id="profile-name">Anjali Buchanpally</h1>
+          <p class="role">Software Engineer</p>
+          <div class="divider"></div>
+          <h2 class="small-heading">Technical skills</h2>
+          <ul class="skills" aria-label="Technical skills">
+            <li class="skill">Python</li><li class="skill">JavaScript</li><li class="skill">React.js</li>
+          </ul>
+        </div>
+      </section>
+      <section class="panel showcase" aria-labelledby="projects-title">
+        <div class="section-head">
+          <p class="eyebrow">Portfolio</p>
+          <h2 id="projects-title">Project showcase</h2>
+          <p>Explore the applications and technologies in my portfolio.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <h3>
+            <button class="project-toggle" type="button" aria-expanded="false" aria-controls="credit-details">
+              <span class="project-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></svg></span>
+              <span><span class="project-number">PROJECT 01</span><span class="project-title">AI Credit Underwriting System</span></span>
+              <span class="chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <noscript>AI Credit Underwriting System</noscript>
+            </h3>
+            <ul class="tags" aria-label="Project technologies">
+              <li class="tag">Python</li><li class="tag">Streamlit</li><li class="tag">RAG</li><li class="tag">Gradient Boosting</li>
+            </ul>
+            <div class="details" id="credit-details" hidden><p>An AI-powered credit assessment application built using Python and Streamlit. Integrates document OCR, RAG-based information retrieval and a Gradient Boosting model to support loan risk assessment and underwriting decisions.</p></div>
+          </article>
+          <article class="project">
+            <h3>
+            <button class="project-toggle" type="button" aria-expanded="false" aria-controls="crm-details">
+              <span class="project-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span>
+              <span><span class="project-number">PROJECT 02</span><span class="project-title">LeadFlow CRM</span></span>
+              <span class="chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <noscript>LeadFlow CRM</noscript>
+            </h3>
+            <ul class="tags" aria-label="Project technologies">
+              <li class="tag">Node.js</li><li class="tag">Express.js</li><li class="tag">PostgreSQL</li>
+            </ul>
+            <div class="details" id="crm-details" hidden><p>A lead management application built using Node.js, Express.js and PostgreSQL. Implements REST APIs, JWT authentication, role-based access control and lead management functionality.</p></div>
+          </article>
+        </div>
+        <p class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg> Select a project to view its overview.</p>
+      </section>
+    </main>
+    <footer>Anjali Buchanpally · Developer Profile</footer>
+  </div>
+  <noscript>
+    <style>
+      .theme-toggle, .hint, .project-toggle { display: none; }
+      .project h3 { padding: 16px 20px 8px; }
+      .details[hidden] { padding: 15px 0 16px; display: block; }
+    </style>
+  </noscript>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const themeIcon = document.getElementById('theme-icon');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch { /* Storage may be unavailable. */ }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+      themeIcon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>'
+        : '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>';
+    }
+    if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = null;
+    applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
+    themeToggle.addEventListener('click', () => {
+      savedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(savedTheme);
+      try { localStorage.setItem('profile-theme', savedTheme); } catch { /* Theme still works for this visit. */ }
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
+    });
+    document.querySelectorAll('.project-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        const details = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-expanded', String(!expanded));
+        details.hidden = expanded;
+      });
+    });
+  </script>
+</body>
+</html>
